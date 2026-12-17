@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thư viện Lâm sàng Nhi khoa</title>
+<meta name="claude:search" content="Thư viện tài liệu lâm sàng nhi khoa. Lưu trữ, tìm kiếm và phân loại chuyên đề, phác đồ, guideline, ca lâm sàng theo từng chuyên ngành (đơn nguyên) như hô hấp, tim mạch, sơ sinh, hồi sức. Tải tệp PDF, Word lên kho dùng chung.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--tx:#14202e;--mu:#5b6b7e;--bd:#dbe3ec;--ac:#0e7c86;--ac2:#e3f4f5;--dg:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18232f;--tx:#e8eef4;--mu:#93a4b5;--bd:#2a3846;--ac:#4cc3cc;--ac2:#16343a;--dg:#ff8a7a}}
+:root[data-theme="dark"]{--bg:#0f1720;--card:#18232f;--tx:#e8eef4;--mu:#93a4b5;--bd:#2a3846;--ac:#4cc3cc;--ac2:#16343a;--dg:#ff8a7a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:900px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0}.sub{color:var(--mu);font-size:13px;margin:2px 0 14px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+input,select,textarea,button{font:inherit;color:var(--tx)}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--bd);border-radius:10px;background:var(--card)}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:9px 13px}
+.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600;white-space:nowrap}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{white-space:nowrap;border-radius:20px;padding:6px 12px;font-size:13px}
+.chip.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chip small{opacity:.75;margin-left:4px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+.card h3{margin:0 0 4px;font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mu);margin-bottom:6px}
+.b{background:var(--ac2);color:var(--ac);padding:2px 9px;border-radius:12px;font-weight:600}
+.t{border:1px solid var(--bd);padding:1px 8px;border-radius:12px}
+.sm{color:var(--mu);margin:4px 0 8px;white-space:pre-wrap}
+.act{display:flex;gap:8px;flex-wrap:wrap}
+.act a,.act button{font-size:13px;padding:6px 11px;border:1px solid var(--bd);border-radius:9px;text-decoration:none;color:var(--ac);background:transparent}
+.act .del{color:var(--dg)}
+#form{display:none}#form.open{display:block}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+label{display:block;font-size:12px;color:var(--mu);margin:0 0 3px}
+.empty,.note{color:var(--mu);text-align:center;padding:26px 10px}
+.note{background:var(--ac2);border-radius:10px;padding:9px;margin-bottom:10px;font-size:13px;text-align:left}
+</style>
+</head>
+<body>
+<div class="w">
+  <h1>🩺 Thư viện Lâm sàng Nhi khoa</h1>
+  <div class="sub">Lưu trữ chuyên đề, phác đồ, guideline, ca lâm sàng theo từng đơn nguyên</div>
+  <div id="status" class="note" style="display:none"></div>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Tìm tiêu đề, từ khóa, nội dung tóm tắt…">
+    <button class="pri" id="addBtn">+ Thêm</button>
+  </div>
+  <div class="card" id="form">
+    <div class="row">
+      <div><label>Tiêu đề chuyên đề *</label><input id="f_title" placeholder="VD: Viêm phổi hoại tử ở trẻ em"></div>
+      <div><label>Đơn nguyên *</label><select id="f_sp"></select></div>
+    </div>
+    <div class="row">
+      <div><label>Loại tài liệu</label><select id="f_type"><option>Chuyên đề</option><option>Phác đồ</option><option>Guideline</option><option>Ca lâm sàng</option><option>Bài giảng</option><option>Bài báo</option><option>Khác</option></select></div>
+      <div><label>Từ khóa (cách nhau bởi dấu phẩy)</label><input id="f_tags" placeholder="MRSA, PVL, Mycoplasma"></div>
+    </div>
+    <div style="margin-bottom:8px"><label>Tóm tắt / ghi chú</label><textarea id="f_sum" rows="3"></textarea></div>
+    <div style="margin-bottom:10px"><label>Tệp đính kèm (PDF, Word, PowerPoint, ảnh…)</label><input id="f_file" type="file"></div>
+    <div class="act"><button class="pri" id="saveBtn">Lưu vào thư viện</button><button id="cancelBtn" style="color:var(--mu)">Hủy</button></div>
+    <div id="fmsg" class="sub" style="margin:8px 0 0"></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div id="list"></div>
+</div>
+<script>
+const SP=["Hô hấp","Tim mạch","Tiêu hóa - Gan mật","Thần kinh","Thận - Tiết niệu","Huyết học - Ung thư","Nội tiết - Chuyển hóa","Truyền nhiễm","Sơ sinh","Hồi sức cấp cứu","Dinh dưỡng","Dị ứng - Miễn dịch - Khớp","Da liễu","Tâm thần - Phát triển","Ngoại nhi","Khác"];
+const $=id=>document.getElementById(id);
+let db=null,assets=null,docs=[],cur="Tất cả",busy=false,delArm=null;
+$("f_sp").innerHTML=SP.map(s=>`<option>${s}</option>`).join("");
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function status(m){const s=$("status");s.style.display=m?"block":"none";s.textContent=m||""}
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d")}
+function render(){
+  const q=norm($("q").value.trim());
+  const cnt={};docs.forEach(d=>cnt[d.sp]=(cnt[d.sp]||0)+1);
+  const ch=$("chips");ch.textContent="";
+  [["Tất cả",docs.length],...SP.map(s=>[s,cnt[s]||0])].forEach(([s,n])=>{
+    const b=el("button","chip"+(cur===s?" on":""),s);b.appendChild(el("small","",n));
+    b.onclick=()=>{cur=s;render()};ch.appendChild(b)});
+  const L=$("list");L.textContent="";
+  const items=docs.filter(d=>(cur==="Tất cả"||d.sp===cur)&&(!q||norm([d.title,d.summary,d.tags,d.sp,d.type,d.filename].join(" ")).includes(q)));
+  if(!items.length){L.appendChild(el("div","empty",docs.length?"Không có tài liệu phù hợp.":"Thư viện còn trống. Nhấn “+ Thêm” để tải chuyên đề đầu tiên."));return}
+  items.forEach(d=>{
+    const c=el("div","card");c.appendChild(el("h3","",d.title));
+    const m=el("div","meta");m.appendChild(el("span","b",d.sp));m.appendChild(el("span","t",d.type||"Chuyên đề"));
+    (d.tags||"").split(",").map(x=>x.trim()).filter(Boolean).forEach(t=>m.appendChild(el("span","","#"+t)));
+    if(d.at)m.appendChild(el("span","",new Date(d.at).toLocaleDateString("vi-VN")));
+    c.appendChild(m);if(d.summary)c.appendChild(el("div","sm",d.summary));
+    const a=el("div","act");
+    if(d.assetId){const l=el("a","","📎 Mở: "+(d.filename||"tệp"));l.href="/_blob/"+d.assetId;l.target="_blank";l.rel="noopener";a.appendChild(l)}
+    const x=el("button","del",delArm===d.id?"Bấm lần nữa để xóa":"Xóa");
+    x.onclick=async()=>{if(delArm!==d.id){delArm=d.id;render();return}
+      try{await db.doc("docs/"+d.id).delete();if(d.assetId&&assets){try{await assets.delete(d.assetId)}catch(e){}}}catch(e){status("Không xóa được (cần quyền chỉnh sửa).")}delArm=null};
+    a.appendChild(x);c.appendChild(a);L.appendChild(c)});
+}
+$("q").oninput=render;
+$("addBtn").onclick=()=>{$("form").classList.toggle("open");$("fmsg").textContent=""};
+$("cancelBtn").onclick=()=>$("form").classList.remove("open");
+$("saveBtn").onclick=async()=>{
+  if(busy)return;const title=$("f_title").value.trim();
+  if(!db){$("fmsg").textContent="Chưa kết nối được cơ sở dữ liệu.";return}
+  if(!title){$("fmsg").textContent="Vui lòng nhập tiêu đề.";return}
+  busy=true;$("saveBtn").disabled=true;$("fmsg").textContent="Đang lưu…";
+  try{
+    const f=$("f_file").files[0];let assetId="",filename="";
+    if(f){if(!assets){throw new Error("noassets")}
+      const r=await assets.upload(f);assetId=r.id;filename=f.name}
+    await db.collection("docs").add({title,sp:$("f_sp").value,type:$("f_type").value,tags:$("f_tags").value.trim(),summary:$("f_sum").value.trim(),assetId,filename,at:Date.now()});
+    ["f_title","f_tags","f_sum","f_file"].forEach(i=>$(i).value="");
+    $("fmsg").textContent="Đã lưu.";
+  }catch(e){$("fmsg").textContent=e&&e.message==="noassets"?"Tài khoản của bạn chưa có quyền tải tệp lên (cần quyền Editor).":"Lưu thất bại: "+((e&&e.message)||"lỗi không xác định")}
+  busy=false;$("saveBtn").disabled=false;
+};
+render();
+(async()=>{
+  try{
+    db=await claude.use("db");assets=await claude.use("assets");
+    if(!db){status("Đăng nhập claude.ai để xem và lưu tài liệu trong thư viện.");return}
+    if(!assets)status("Bạn có thể xem tài liệu; tải tệp lên cần quyền Editor.");
+    const to=setTimeout(()=>status("Đang tải dữ liệu chậm…"),10000);
+    db.collection("docs").orderBy("at","desc").onSnapshot(s=>{clearTimeout(to);
+      docs=s.docs.map(x=>Object.assign({id:x.id},x.data()));render()},
+      e=>{clearTimeout(to);status("Không đọc được dữ liệu: "+(e&&e.message||""))});
+  }catch(e){status("Không khởi tạo được kho dữ liệu.")}
+})();
+</script>
+</body>
+</html>
